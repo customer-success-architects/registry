@@ -39,4 +39,6 @@ const (
 	CurrentSchemaVersion = "2025-10-17"
 	// CurrentSchemaURL is the full URL to the current schema
 	CurrentSchemaURL = "https://static.modelcontextprotocol.io/schemas/" + CurrentSchemaVersion + "/server.schema.json"
+	// PreviousSchemaVersion is the previous schema version that's still supported for backwards compatibility
+	PreviousSchemaVersion = "2025-09-29"
 )

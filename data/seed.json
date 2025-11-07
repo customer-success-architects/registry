@@ -1,159 +1,80 @@
 [
   {
-    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-    "name": "io.github.domdomegg/airtable-mcp-server",
-    "description": "Read and write access to Airtable database schemas, tables, and records.",
-    "repository": {
-      "url": "https://github.com/domdomegg/airtable-mcp-server.git",
-      "source": "github"
-    },
-    "version": "1.7.2",
-    "icons": [
-      {
-        "src": "https://airtable.com/images/favicon/favicon-32x32.png",
-        "mimeType": "image/png",
-        "sizes": [
-          "32x32"
-        ]
-      }
-    ],
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+    "name": "io.github.hashicorp/terraform-mcp-server",
+    "title": "Terraform",
+    "description": "Generate more accurate Terraform and automate workflows for HCP Terraform and Terraform Enterprise",
+    "repository": {"url": "https://github.com/hashicorp/terraform-mcp-server", "source": "github"},
+    "version": "0.3.2",
     "packages": [
-      {
-        "registryType": "npm",
-        "identifier": "airtable-mcp-server",
-        "version": "1.7.2",
-        "runtimeHint": "npx",
-        "transport": {
-          "type": "stdio"
-        },
-        "environmentVariables": [
-          {
-            "description": "Airtable personal access token (e.g., pat123.abc123). Create at https://airtable.com/create/tokens/new with scopes: schema.bases:read, data.records:read, and optionally schema.bases:write and data.records:write.",
-            "isRequired": true,
-            "isSecret": true,
-            "name": "AIRTABLE_API_KEY"
-          }
-        ]
-      },
       {
         "registryType": "oci",
-        "identifier": "docker.io/domdomegg/airtable-mcp-server:1.7.2",
+        "identifier": "docker.io/hashicorp/terraform-mcp-server:0.3.2",
         "runtimeHint": "docker",
-        "transport": {
-          "type": "stdio"
-        },
+        "transport": {"type": "stdio"},
+        "runtimeArguments": [
+          {"value": "run", "type": "positional"},
+          {"type": "named", "name": "--rm"},
+          {"type": "named", "name": "-i"},
+          {"description": "Set an environment variable in the runtime", "type": "named", "name": "-e", "isRepeated": true},
+          {"description": "Environment variable name", "value": "TFE_ADDRESS", "type": "positional", "valueHint": "env_var_name"},
+          {"description": "Set an environment variable in the runtime", "type": "named", "name": "-e", "isRepeated": true},
+          {"description": "Environment variable name", "value": "TFE_TOKEN", "type": "positional", "valueHint": "env_var_name"},
+          {"description": "Set an environment variable in the runtime", "type": "named", "name": "-e", "isRepeated": true},
+          {"description": "Environment variable name", "value": "ENABLE_TF_OPERATIONS", "type": "positional", "valueHint": "env_var_name"},
+          {"description": "The container image to run", "value": "hashicorp/terraform-mcp-server:0.3.2", "type": "positional", "valueHint": "image_name"}
+        ],
         "environmentVariables": [
-          {
-            "description": "Airtable personal access token (e.g., pat123.abc123). Create at https://airtable.com/create/tokens/new with scopes: schema.bases:read, data.records:read, and optionally schema.bases:write and data.records:write.",
-            "isRequired": true,
-            "isSecret": true,
-            "name": "AIRTABLE_API_KEY"
-          }
+          {"description": "HCP Terraform or Terraform Enterprise base URL.", "default": "https://app.terraform.io", "name": "TFE_ADDRESS"},
+          {"description": "HCP Terraform or Terraform Enterprise API token used to authenticate requests.", "isSecret": true, "name": "TFE_TOKEN"},
+          {"description": "Set to true to enable tools that execute Terraform operations requiring explicit approval.", "format": "boolean", "default": "false", "choices": ["true", "false"], "name": "ENABLE_TF_OPERATIONS"}
         ]
-      },
-      {
-        "registryType": "mcpb",
-        "identifier": "https://github.com/domdomegg/airtable-mcp-server/releases/download/v1.7.2/airtable-mcp-server.mcpb",
-        "fileSha256": "8220de07a08ebe908f04da139ea03dbfe29758141347e945da60535fb7bcca20",
-        "transport": {
-          "type": "stdio"
-        }
       }
     ]
   },
   {
-    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-    "name": "io.github.domdomegg/airtable-mcp-server",
-    "description": "Read and write access to Airtable database schemas, tables, and records.",
-    "repository": {
-      "url": "https://github.com/domdomegg/airtable-mcp-server.git",
-      "source": "github"
-    },
-    "version": "1.7.3",
-    "packages": [
-      {
-        "registryType": "npm",
-        "identifier": "airtable-mcp-server",
-        "version": "1.7.3",
-        "runtimeHint": "npx",
-        "transport": {
-          "type": "stdio"
-        },
-        "environmentVariables": [
-          {
-            "description": "Airtable personal access token (e.g., pat123.abc123). Create at https://airtable.com/create/tokens/new with scopes: schema.bases:read, data.records:read, and optionally schema.bases:write and data.records:write.",
-            "isRequired": true,
-            "isSecret": true,
-            "name": "AIRTABLE_API_KEY"
-          }
-        ]
-      },
-      {
-        "registryType": "oci",
-        "identifier": "docker.io/domdomegg/airtable-mcp-server:1.7.3",
-        "runtimeHint": "docker",
-        "transport": {
-          "type": "stdio"
-        },
-        "environmentVariables": [
-          {
-            "description": "Airtable personal access token (e.g., pat123.abc123). Create at https://airtable.com/create/tokens/new with scopes: schema.bases:read, data.records:read, and optionally schema.bases:write and data.records:write.",
-            "isRequired": true,
-            "isSecret": true,
-            "name": "AIRTABLE_API_KEY"
-          }
-        ]
-      },
-      {
-        "registryType": "mcpb",
-        "identifier": "https://github.com/domdomegg/airtable-mcp-server/releases/download/v1.7.3/airtable-mcp-server.mcpb",
-        "fileSha256": "0f28a9129cfebd262dfb77854c872355d21401bb3e056575b3027081f5d570ca",
-        "transport": {
-          "type": "stdio"
-        }
-      }
-    ]
-  },
-  {
-    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-    "name": "io.github.domdomegg/time-mcp-nuget",
-    "description": "Get the current UTC time in RFC 3339 format.",
-    "repository": {
-      "url": "https://github.com/domdomegg/time-mcp-nuget.git",
-      "source": "github"
-    },
-    "version": "1.0.8",
-    "packages": [
-      {
-        "registryType": "nuget",
-        "identifier": "TimeMcpServer",
-        "version": "1.0.8",
-        "runtimeHint": "dnx",
-        "transport": {
-          "type": "stdio"
-        }
-      }
-    ]
-  },
-  {
-    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-    "name": "io.github.domdomegg/time-mcp-pypi",
-    "description": "Get the current UTC time in RFC 3339 format.",
-    "repository": {
-      "url": "https://github.com/domdomegg/time-mcp-pypi.git",
-      "source": "github"
-    },
-    "version": "1.0.6",
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+    "name": "io.github.cr7258/elasticsearch-mcp-server",
+    "description": "MCP server for interacting with Elasticsearch",
+    "repository": {"url": "https://github.com/cr7258/elasticsearch-mcp-server", "source": "github"},
+    "version": "2.0.12",
     "packages": [
       {
         "registryType": "pypi",
-        "identifier": "time-mcp-pypi",
-        "version": "1.0.6",
-        "runtimeHint": "python",
-        "transport": {
-          "type": "stdio"
-        }
+        "registryBaseUrl": "https://pypi.org",
+        "identifier": "elasticsearch-mcp-server",
+        "version": "2.0.12",
+        "transport": {"type": "stdio"},
+        "environmentVariables": [
+          {"description": "Comma-separated list of Elasticsearch hosts (e.g., https://localhost:9200)", "format": "string", "default": "https://localhost:9200", "name": "ELASTICSEARCH_HOSTS"},
+          {"description": "API key for Elasticsearch or Elastic Cloud authentication (recommended)", "format": "string", "isSecret": true, "name": "ELASTICSEARCH_API_KEY"},
+          {"description": "Username for basic authentication (alternative to API key)", "format": "string", "name": "ELASTICSEARCH_USERNAME"},
+          {"description": "Password for basic authentication (used with ELASTICSEARCH_USERNAME)", "format": "string", "isSecret": true, "name": "ELASTICSEARCH_PASSWORD"},
+          {"description": "Whether to verify SSL certificates (true/false)", "format": "boolean", "default": "false", "name": "ELASTICSEARCH_VERIFY_CERTS"}
+        ]
       }
+    ]
+  },
+  {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+    "name": "com.atlassian/atlassian-mcp-server",
+    "title": "Atlassian Rovo MCP Server",
+    "description": "Enables secure, permission-aware access to Atlassian Cloud products.",
+    "version": "1.0.0",
+    "remotes": [
+      {"type": "sse", "url": "https://mcp.atlassian.com/v1/sse"}
+    ]
+  },
+  {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+    "name": "ai.waystation/jira",
+    "description": "Track issues, manage projects, and streamline workflows in Jira.",
+    "repository": {"url": "https://github.com/waystation-ai/mcp", "source": "github"},
+    "version": "0.3.1",
+    "remotes": [
+      {"type": "streamable-http", "url": "https://waystation.ai/jira/mcp"},
+      {"type": "sse", "url": "https://waystation.ai/jira/mcp/sse"}
     ]
   }
 ]
+

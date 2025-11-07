@@ -68,7 +68,9 @@ func readSeedFile(ctx context.Context, path string) ([]*apiv0.ServerJSON, error)
 
 	if strings.HasPrefix(path, "http://") || strings.HasPrefix(path, "https://") {
 		// Handle HTTP URLs
-		if strings.HasSuffix(path, "/v0/servers") || strings.Contains(path, "/v0/servers") {
+		// added the support for both v0 and v0.1
+		if strings.HasSuffix(path, "/v0/servers") || strings.Contains(path, "/v0/servers") ||
+			strings.HasSuffix(path, "/v0.1/servers") || strings.Contains(path, "/v0.1/servers") {
 			// This is a registry API endpoint - fetch paginated data
 			return fetchFromRegistryAPI(ctx, path)
 		}
