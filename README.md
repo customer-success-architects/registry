@@ -6,6 +6,15 @@ The MCP registry provides MCP clients with a list of MCP servers, like an app st
 
 ## Development Status
 
+**2025-11-07 update (Customer Success Architects fork)**: This fork adds **legacy schema support** to accept both the current schema version (`2025-10-17`) and the previous frozen version (`2025-09-29`) used during the v0.1 API freeze. This enables compatibility with existing MCP servers that haven't migrated to the latest schema yet. The `data/seed.json` file has been updated with **4 real-world production MCP servers** following the v0.1 standard (`2025-09-29` schema):
+
+- **Terraform** (`io.github.hashicorp/terraform-mcp-server`) - HCP Terraform and Terraform Enterprise automation
+- **Elasticsearch** (`io.github.cr7258/elasticsearch-mcp-server`) - Elasticsearch query and management
+- **Atlassian Rovo** (`com.atlassian/atlassian-mcp-server`) - Atlassian Cloud products access
+- **Jira** (`ai.waystation/jira`) - Issue tracking and project management
+
+These examples demonstrate both `packages` (Docker, PyPI) and `remotes` (SSE, streamable-http) transport types. The importer now supports both `/v0/servers` and `/v0.1/servers` endpoints for remote seed sources.
+
 **2025-10-24 update**: The Registry API has entered an **API freeze (v0.1)** 🎉. For the next month or more, the API will remain stable with no breaking changes, allowing integrators to confidently implement support. This freeze applies to v0.1 while development continues on v0. We'll use this period to validate the API in real-world integrations and gather feedback to shape v1 for general availability. Thank you to everyone for your contributions and patience—your involvement has been key to getting us here!
 
 **2025-09-08 update**: The registry has launched in preview 🎉 ([announcement blog post](https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/)). While the system is now more stable, this is still a preview release and breaking changes or data resets may occur. A general availability (GA) release will follow later. We'd love your feedback in [GitHub discussions](https://github.com/modelcontextprotocol/registry/discussions/new?category=ideas) or in the [#registry-dev Discord](https://discord.com/channels/1358869848138059966/1369487942862504016) ([joining details here](https://modelcontextprotocol.io/community/communication)).
